@@ -26,6 +26,8 @@ fn main() {
     } else {
         format!("{MAJOR}.{minor}.{PATCH}")
     };
+    // Keep the upstream CalVer and number fork releases independently.
+    let calver = format!("{calver}-lxye.1");
     let version: Cow<_> = match &git_hash {
         Some(git_hash) => format!("{} ({})", calver, &git_hash[..8]).into(),
         None => calver.into(),
